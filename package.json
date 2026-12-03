@@ -1,0 +1,21 @@
+{
+  "name": "jeremy-shih-portfolio",
+  "version": "1.0.0",
+  "description": "Jeremy Shih portfolio, built with Eleventy",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "clean": "node -e \"require('fs').rmSync('_site',{recursive:true,force:true})\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

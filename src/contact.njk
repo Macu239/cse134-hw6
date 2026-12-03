@@ -1,0 +1,77 @@
+---
+layout: base.njk
+title: Contact
+description: "Contact Jeremy Shih by phone, email, or the message form."
+navKey: contact
+scripts:
+  - /js/form.js
+permalink: /contact/
+---
+  <h1>Contact</h1>
+
+  <grid-layout class="split">
+    <section aria-labelledby="connect-heading">
+      <h2 id="connect-heading">Let's Connect</h2>
+      <p>
+        Whether you have a project in mind, a question, or just want to say hello, my inbox is always open.
+        I'll get back to you within a day or two.
+      </p>
+      <address>
+        Phone: <a href="tel:+16616258403">(661) 625-8403</a>
+        <br>
+        Email: <a href="mailto:jes063@ucsd.edu">jes063@ucsd.edu</a>
+        <br>
+        GitHub: <a href="https://github.com/Macu239">github.com/Macu239</a>
+        <br>
+        LinkedIn: <a href="https://www.linkedin.com/in/jeremy-shih-ucsd/">linkedin.com/in/jeremy-shih-ucsd</a>
+      </address>
+    </section>
+
+    <section aria-labelledby="form-heading">
+      <h2 id="form-heading">Send a Message</h2>
+      <form action="https://formspree.io/f/mlgowele" method="post" class="contact-form">
+        <p id="form-instructions">
+          Fields marked with an asterisk (*) are required. Enter your name, an email address
+          I can reply to, and your message, then press Send Message. Comments are capped at
+          800 characters to keep messages focused.
+        </p>
+        <fieldset>
+          <legend>Your Information</legend>
+          <p class="field">
+            <label for="name">Name <span aria-hidden="true">*</span></label>
+            <span class="hint" id="name-hint">Between 1 and 100 characters.</span>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" minlength="1" maxlength="100" aria-describedby="name-hint" required>
+            <span class="status"></span>
+          </p>
+          <p class="field">
+            <label for="email">Email <span aria-hidden="true">*</span></label>
+            <span class="hint" id="email-hint">A valid address, such as name@example.com.</span>
+            <input type="email" id="email" name="email" autocomplete="email" spellcheck="false" placeholder="you@email.com" aria-describedby="email-hint" required>
+            <span class="status"></span>
+          </p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Message</legend>
+          <p class="field">
+            <label for="comments">Comments <span aria-hidden="true">*</span></label>
+            <span class="hint" id="comments-hint">Between 10 and 800 characters.</span>
+            <textarea id="comments" name="comments" rows="6" placeholder="Tell me about your project..." minlength="10" maxlength="800" aria-describedby="comments-hint info-output" required></textarea>
+            <span class="status"></span>
+          </p>
+        </fieldset>
+
+        <div class="form-messages">
+          <h3>Form Status</h3>
+          <div id="error-output" class="form-error-area" aria-live="polite" hidden></div>
+          <p id="info-output" class="form-info-area" aria-live="polite" hidden></p>
+        </div>
+
+        <input type="hidden" name="form-errors" id="form-errors" value="">
+
+        <p>
+          <button type="submit">Send Message</button>
+        </p>
+      </form>
+    </section>
+  </grid-layout>
