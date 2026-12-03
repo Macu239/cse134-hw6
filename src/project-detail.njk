@@ -1,0 +1,30 @@
+---
+layout: base.njk
+navKey: projects
+pagination:
+  data: projects
+  size: 1
+  alias: project
+permalink: "/projects/{{ project.slug }}/"
+eleventyComputed:
+  title: "{{ project.title }}"
+  description: "{{ project.summary }}"
+---
+  <p><a href="/projects/">Back to all projects</a></p>
+
+  <article>
+    <h1>{{ project.title }}</h1>
+    <p>{{ project.dates }}</p>
+
+    <h2>Highlights</h2>
+    <ul>
+      {% for item in project.highlights %}<li>{{ item }}</li>{% endfor %}
+    </ul>
+
+    <h2>Stack</h2>
+    <ul>
+      {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
+    </ul>
+
+    <p><a href="{{ project.repo }}">View {{ project.title }} on GitHub</a></p>
+  </article>

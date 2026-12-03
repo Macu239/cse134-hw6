@@ -1,0 +1,85 @@
+[
+  {
+    "slug": "travel-splitter",
+    "title": "Travel Splitter",
+    "summary": "A full-stack expense-splitting app for group trips that minimizes who-owes-whom payments.",
+    "dates": "Mar 2026 to present",
+    "highlights": [
+      "Built a full-stack expense-splitting app for group trips with real-time cost tracking and settlement calculation.",
+      "Implemented debt optimization logic to minimize who-owes-whom transactions.",
+      "Deployed a responsive React/Next.js UI with REST APIs and persistent storage via GitHub and Render/Vercel."
+    ],
+    "stack": ["Next.js", "React", "Node.js", "Express", "MongoDB"],
+    "repo": "https://github.com/Macu239/TravelSplitter",
+    "featured": true
+  },
+  {
+    "slug": "ai-resume-tailor",
+    "title": "AI Resume Tailor",
+    "summary": "A full-stack Next.js app that tailors resumes and cover letters to a job description using an LLM.",
+    "dates": "Jun 2026 to present",
+    "highlights": [
+      "Built a full-stack Next.js app that tailors resumes and cover letters using the Groq LLM API.",
+      "Designed a modular AI service layer so LLM providers can be swapped with minimal code changes.",
+      "Added Upstash Redis rate limiting to protect API endpoints from abuse."
+    ],
+    "stack": ["TypeScript", "Next.js", "React", "Groq (LLM)", "Upstash Redis"],
+    "repo": "https://github.com/Macu239/AI-Resume-Tailor",
+    "featured": true
+  },
+   {
+    "slug": "codekata",
+    "title": "Codekata: Code Typing Game",
+    "summary": "A team-built code typing game where I owned the countdown-timer feature from game logic to end screens.",
+    "dates": "Mar 2026 to Jun 2026",
+    "highlights": [
+      "Built a configurable countdown-timer feature end-to-end, from game-engine logic to win/lose end screens.",
+      "Collaborated in an 8+ person team using Conventional Commits and PR review.",
+      "Wrote Playwright end-to-end tests for the settings panel and countdown controls."
+    ],
+    "stack": ["JavaScript", "HTML/CSS", "Jasmine", "Playwright"],
+    "repo": "https://github.com/cse110-sp26-group23/cse110-sp26-group23",
+    "featured": true
+  },
+  {
+    "slug": "resonance",
+    "title": "Resonance: Full Stack Social Platform",
+    "summary": "A MERN stack social platform for music discovery and microblog-style interaction.",
+    "dates": "In progress",
+    "highlights": [
+      "Building a MERN stack social platform for music discovery and microblog-style interaction.",
+      "Designed scalable APIs, authentication, and a modular Express.js backend.",
+      "Focused on system design and deployment."
+    ],
+    "stack": ["React", "MongoDB", "Node.js", "Express"],
+    "repo": "https://github.com/Macu239/Resonance",
+    "featured": false
+  },
+  {
+    "slug": "study-abroad-guide",
+    "title": "Study Abroad Guide",
+    "summary": "An unofficial resource site for students who want to study abroad in Taiwan.",
+    "dates": "Informational resource",
+    "highlights": [
+      "An unofficial resource website for students who want to study abroad in Taiwan.",
+      "Guides on application processes, university reviews, and cultural tips."
+    ],
+    "stack": ["React", "Node.js", "HTML", "CSS"],
+    "repo": "https://github.com/Macu239/StudyAbroadGuide",
+    "featured": true
+  },
+  {
+    "slug": "2048-game",
+    "title": "2048 Game",
+    "summary": "A terminal version of the 2048 puzzle game in C++ with a single-pass merge algorithm.",
+    "dates": "Jun 2024 to Dec 2024",
+    "highlights": [
+      "Implemented a terminal version of the 2048 puzzle game using an encapsulated class for board state, scoring, and moves.",
+      "Used a single-pass, two-pointer compaction algorithm that prevents double-merges within a move.",
+      "Added WASD controls and loss detection that scans for open cells and adjacent equal tiles."
+    ],
+    "stack": ["C++"],
+    "repo": "https://github.com/Macu239/2048-Game",
+    "featured": false
+  }
+]
