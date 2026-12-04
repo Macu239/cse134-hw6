@@ -35,11 +35,11 @@
   color-scheme: light;
 }
 
-fact-panel {
-  --panel-bg: var(--surface);
-  --panel-text: var(--text);
-  --panel-border: var(--border);
-  --panel-muted: var(--muted);
+repo-activity {
+  --activity-bg: var(--surface);
+  --activity-text: var(--text);
+  --activity-border: var(--border);
+  --activity-muted: var(--muted);
 }
 
 body {

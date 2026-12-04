@@ -1,6 +1,10 @@
 ---
 layout: base.njk
 navKey: projects
+styles:
+  - /css/repo-activity.css
+scripts:
+  - /js/repo-activity.js
 pagination:
   data: projects
   size: 1
@@ -10,21 +14,40 @@ eleventyComputed:
   title: "{{ project.title }}"
   description: "{{ project.summary }}"
 ---
-  <p><a href="/projects/">Back to all projects</a></p>
+<p><a href="/projects/">Back to all projects</a></p>
 
-  <article>
-    <h1>{{ project.title }}</h1>
-    <p>{{ project.dates }}</p>
+<article>
+  <h1>{{ project.title }}</h1>
+  <p>{{ project.dates }}</p>
 
-    <h2>Highlights</h2>
-    <ul>
-      {% for item in project.highlights %}<li>{{ item }}</li>{% endfor %}
-    </ul>
+  <h2>Highlights</h2>
+  <ul>
+    {% for item in project.highlights %}<li>{{ item }}</li>{% endfor %}
+  </ul>
 
-    <h2>Stack</h2>
-    <ul>
-      {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
-    </ul>
+  <h2>Stack</h2>
+  <ul>
+    {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
+  </ul>
 
-    <p><a href="{{ project.repo }}">View {{ project.title }} on GitHub</a></p>
-  </article>
+  <p><a href="{{ project.repo }}">View {{ project.title }} on GitHub</a></p>
+
+  <section aria-labelledby="activity-heading">
+    <h2 id="activity-heading">Recent Activity on GitHub</h2>
+    <p>The latest commits to this project, loaded live from GitHub, so you can see what I've been working on and when.
+    </p>
+
+    <p id="commit-limit-control" hidden>
+      <label for="commit-limit">Commits to show</label>
+      <select id="commit-limit">
+        <option value="3">3</option>
+        <option value="5">5</option>
+        <option value="10">10</option>
+      </select>
+    </p>
+
+    <repo-activity repo="{{ project.repo | replace('https://github.com/', '') }}">
+      <p><a href="{{ project.repo }}/commits">See recent commits on GitHub</a></p>
+    </repo-activity>
+  </section>
+</article>

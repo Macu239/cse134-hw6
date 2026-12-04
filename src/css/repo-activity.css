@@ -1,0 +1,29 @@
+repo-activity {
+  display: block;
+  background-color: var(--activity-bg, #18181b);
+  color: var(--activity-text, #f4f4f5);
+  border: 1px solid var(--activity-border, #52525b);
+  padding: 8px;
+}
+
+repo-activity [role="status"] {
+  font-size: 0.9rem;
+  color: var(--activity-muted, #a1a1aa);
+  margin-bottom: 10px;
+}
+
+repo-activity button:hover:not(:disabled) {
+  background-color: var(--link, #fda4af);
+  color: var(--bg, #0d0d0f);
+}
+
+repo-activity button:disabled {
+  background-color: var(--accent, #be123c);
+  color: var(--on-accent, #ffffff);
+  opacity: 0.6;
+  cursor: wait;
+}
+
+repo-activity time {
+  color: var(--activity-muted, #a1a1aa);
+}
