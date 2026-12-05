@@ -178,3 +178,32 @@ I would test it in the console, doing a small unit test with several handwritten
 - `{}` instead of an array (it should throw)
 
 I would also check on my site afterwards whether the component is showing the correct messages.
+
+## Extra Credit: Project Explorer
+
+Deployed SPA: https://jeremyresumehw6.netlify.app/explorer/
+
+The explorer shows the projects that have at least one matching tech stack or topic from the checkboxes, to let users quickly search for the topic or tech stack they are looking for.
+
+**Where the code is**
+
+- **Submit handler:** [explorer.js:52](src/js/explorer.js#L52), `form.addEventListener("submit", ...)`
+- **Method, headers, and body passed to `fetch()`:** [explorer.js:82-88](src/js/explorer.js#L82-L88), with `method: "POST"`, `headers: { "Content-Type": "application/json" }`, and `body: JSON.stringify({ inputs })`, for example `{"inputs":{"stacks":["React"],"topics":["Game"]}}`
+- **Code that updates the result:** [`filterCards()`](src/js/explorer.js#L20) shows the matching cards using the `inputs` returned by the endpoint and sets the count message, [`showResults()`](src/js/explorer.js#L129) switches the view, and [`history.pushState`](src/js/explorer.js#L106) puts the filters in the URL. [`renderFromURL()`](src/js/explorer.js#L135) rebuilds the view on page load and on Back/Forward ([`popstate`](src/js/explorer.js#L159)).
+
+**What would happen without `preventDefault()`?**
+
+Without `preventDefault()`, the form will send a GET request to our own site, which prevents the POST request to the class API endpoint and makes our whole application not work. Even though it did change the URL and achieve one of the rubric items, the GET request stops everything else from happening.
+
+**Match rule**
+
+For the options users can choose, I decided that as long as there is one stack or topic matching the checkboxes, the project will show. There is a good amount of options to check from, so if the rule were based on all matching, it would be nearly impossible for results to show up, as there are too many combinations, and it is also not that intuitive.
+
+**Checks (on my local machine and on the deployed site)**
+
+- Submitting React shows the 4 matching projects, and the URL changes to `?stacks=React` without reloading the page.
+- Pasting the result URL into a new tab and refreshing both open the same results.
+- Back and Forward switch between the form and the results, with the matching checkboxes restored.
+- "Change filters" goes back to the form with the selections still checked.
+- `/explorer/?stacks=Rust` shows "No projects match these filters."
+- With the Network tab set to Offline, Search shows the error message, and after going back online, Search works again without reloading.
