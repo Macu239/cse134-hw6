@@ -1,3 +1,4 @@
-https://github.com/Macu239/cse134-hw5
-https://jeremyresumehw5.netlify.app/
-https://jeremyresumehw5.netlify.app/experiments.html
+https://github.com/Macu239/cse134-hw6
+https://jeremyresumehw6.netlify.app/
+https://jeremyresumehw6.netlify.app/projects/
+https://jeremyresumehw6.netlify.app/projects/travel-splitter/

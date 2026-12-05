@@ -5,9 +5,9 @@ My portfolio for recruiters and collaborators, built with [Eleventy](https://www
 | Field | Value |
 |-------|-------|
 | Repository URL | https://github.com/Macu239/cse134-hw6 |
-| Deployed URL | TODO |
-| Projects index | TODO |
-| Web Component page | TODO |
+| Deployed URL | https://jeremyresumehw6.netlify.app/ |
+| Projects index | https://jeremyresumehw6.netlify.app/projects/ |
+| Web Component page | https://jeremyresumehw6.netlify.app/projects/travel-splitter/ |
 
 ## Build and Preview
 
@@ -52,14 +52,14 @@ To reproduce:
 2. Edit `src/_includes/footer.njk`, for example add `<p>Built with Eleventy</p>`, and save.
 3. Refresh the pages below. The change appears on all of them.
 
-Affected pages (local preview; deployed links TODO):
+Affected pages (deployed):
 
-- http://localhost:8080/
-- http://localhost:8080/projects/
-- http://localhost:8080/skills/
-- http://localhost:8080/experience/
-- http://localhost:8080/resume/
-- http://localhost:8080/contact/
+- https://jeremyresumehw6.netlify.app/
+- https://jeremyresumehw6.netlify.app/projects/
+- https://jeremyresumehw6.netlify.app/skills/
+- https://jeremyresumehw6.netlify.app/experience/
+- https://jeremyresumehw6.netlify.app/resume/
+- https://jeremyresumehw6.netlify.app/contact/
 
 I ran this check by adding a "Built with Eleventy" line to the footer, and removing the "About" item from the nav in `header.njk`. Both changes showed on every page after the rebuild.
 
@@ -77,17 +77,104 @@ To reproduce adding an entry:
 
 I started with two entries (Travel Splitter, AI Resume Tailor). I then added Codekata to `projects.json` alone and rebuilt. The build output included `Writing ./_site/projects/codekata/index.html from ./src/project-detail.njk`, the index showed a third card, and http://localhost:8080/projects/codekata/ opened directly. The final collection has six projects.
 
-Affected pages (local preview; deployed links TODO):
+Affected pages (deployed):
 
-- Index: http://localhost:8080/projects/
-- New detail page: http://localhost:8080/projects/codekata/
+- Index: https://jeremyresumehw6.netlify.app/projects/
+- New detail page: https://jeremyresumehw6.netlify.app/projects/codekata/
 
 All collection pages are plain HTML generated at build time, so the index and its links work with JavaScript disabled.
 
-## Web Component
-
-TODO (Part 3)
-
 ## Portfolio Walkthrough
 
-TODO (Part 4)
+### 1. Visitor Task and Design Decisions
+
+**Who is your site for, and what is one task a visitor comes to do?**
+
+My site is for technical recruiters and peers. Visitors come to know me, scan through my capabilities, see if I am a suitable candidate, and get to know my abilities and projects.
+
+**Starting at your deployed homepage, which links and controls would the visitor use?**
+
+They will go through the general info on the [main page](https://jeremyresumehw6.netlify.app/), then through the nav showing different topics and the Featured Projects nav, and get details about my [projects](https://jeremyresumehw6.netlify.app/projects/), which provide a most-recent-commits component for more insights.
+
+**Why did you place the Web Component where you did? How does it help with that task?**
+
+Because it relates to the projects and presents my capabilities the most. My projects are the strongest element on my resume to show what I can do and what I have accomplished. By showing the most recent commits, recruiters and visitors will quickly have a general idea of my progress, what I have been up to with the project, and whether I am still updating it. The commit messages also send a strong message about my communication and the way I work on repos.
+
+**Which files define the shared layout, page content, and component?**
+
+All the files in `src/_includes/`: I have the base layout, nav (`header.njk`), and footer in there to define the general layout of the site. Each page's own content is in its own file in `src/`, the projects come from `src/_data/projects.json`, and the component is `src/js/repo-activity.js`.
+
+**What does the generator produce at build time? What happens in the browser when the visitor uses the component?**
+
+At build time, Eleventy turns my templates and `projects.json` into plain HTML pages in `_site/`, one page per project. In the browser, `repo-activity.js` fetches the latest commits from the GitHub API and shows them in a list. The dropdown changes how many are shown and is saved in `localStorage`, and if the fetch fails, it shows an error and a Reload button.
+
+### 2. Testing and Failure Recovery
+
+**Normal (online):** The list shows up, and the fetch on the Network tab shows 200.
+
+![Component after a successful request](docs/screenshots/fetched.png)
+
+**Offline:** It shows that it couldn't get the info and asks the user to check the connection.
+
+![Component after the request was blocked](docs/screenshots/offlineComponent.png)
+
+**Retry:** Just combining the offline and normal: the Network tab shows the failed request and then the 200, and the list comes back without reloading the page.
+
+![Network tab showing the failed request followed by a successful retry](docs/screenshots/retried.png)
+
+**No JS:** It shows the link to the GitHub recent commits. The nav and all other links are written in HTML, so visitors are still able to navigate the site, and the project details are all still visible and readable without JS.
+
+![Component with JavaScript disabled](docs/screenshots/noJS.png)
+
+Most of the code is in `repo-activity.js`, with all the different fallbacks and catch cases ([response check](src/js/repo-activity.js#L53), [catch](src/js/repo-activity.js#L79-L82)), and the no-JS part is in `project-detail.njk`, with the ["See recent commits on GitHub" fallback](src/project-detail.njk#L50).
+
+### 3. Technical Explanation (B: Fetch and Error Handling)
+
+**"Why didn't fetch() go to catch on 404?"**
+
+We do it on [line 53](src/js/repo-activity.js#L53), checking whether the response is OK (200-299) or not. A 404 or 500 doesn't go to catch because technically we still got the response, it is just a bad one and not what we want. So `if (!response.ok)` throws an error, which goes to the [catch](src/js/repo-activity.js#L79-L82) and shows the error message with the Reload button.
+
+To test it, I changed Travel Splitter's `repo` to `https://github.com/Macu239/404Trigger`, which doesn't exist. The Network tab shows 404 and the component shows the error message. Then I changed it back.
+
+![Component error message with the 404 response in the Network tab](docs/screenshots/fetch404.png)
+
+### 4. Respond to a Changed Requirement (A: The API Is Frequently Unavailable)
+
+**Keep the page useful when the API fails:** We use a cache and show the cached data, which keeps the page useful. The cache is in `localStorage`, with a different key for each repo, and inside is an object that also comes with a timestamp. For the cache side, we will mainly edit `load()` in `repo-activity.js`.
+
+**Make clear whether the displayed data is current:** We use the cache for the old data but keep refreshing until we get the response, and update the description with something like "last updated". If it is still loading, we just show that this is from the cache, from the last time we fetched.
+
+**Retries:** It tries every second at first and increases the period over time. After 5 tries, it hands back to the Reload button.
+
+**Errors:** We do the same with all the `try` and `catch` to show errors, mainly working on `load()`, as that is where the fetch happens.
+
+**Tradeoff:** The downside is that it is not the latest data, and we have to show that to the user to be honest.
+
+**Testing:** I would test it by checking `localStorage` for whether there is a cache or not. I will also go offline and back online to test it out over time, just like what I did in Q2 testing out the fallbacks, and check what the site looks like as a visitor.
+
+### 5. Evaluate an AI Code Review
+
+Excerpt reviewed: `load()` in [repo-activity.js](src/js/repo-activity.js#L42-L87).
+
+![AI review, part 1](<docs/screenshots/AI Evaluation1.png>)
+
+![AI review, part 2](<docs/screenshots/AI Evaluation2.png>)
+
+**What did the AI recommend?**
+
+The AI recommended moving the parsing into `parseCommits`, a new helper function, to move the data-parsing responsibility to a different place. The advice it gives is mostly good advice that can be adopted.
+
+[`load()`](src/js/repo-activity.js#L46-L87) is already handling several different jobs, which makes the AI's suggestion strong, as it moves one job outside and makes `load()` clearer.
+
+**Would you adopt, revise, or reject the suggestion? Why? What would you test before making the change?**
+
+I would adopt it, as it follows the single responsibility principle: `load()` will only focus on loading the data into the component and won't worry about the parsing. Also, if we later change the API call to other endpoints, it is easier for a developer to look into the parsing function to work on the format while keeping `load()` clean.
+
+I would test it in the console, doing a small unit test with several handwritten data objects:
+
+- a normal commit
+- a commit with a multi-line message (only the first line should come back)
+- a commit with no `author.date` (it should be skipped)
+- `{}` instead of an array (it should throw)
+
+I would also check on my site afterwards whether the component is showing the correct messages.
