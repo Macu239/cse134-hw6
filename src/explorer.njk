@@ -1,0 +1,59 @@
+---
+layout: base.njk
+title: Explorer
+description: "Filter projects by Topics and Tech stack"
+navKey: Explorer
+permalink: /explorer/
+scripts:
+- /js/explorer.js
+styles:
+- /css/explorer.css
+---
+<h1>Project Explorer</h1>
+<p>Things I've built through coursework, personal builds, and group projects. Pick the tech or topics you care about to
+    see the matching projects.</p>
+
+<section id="filter-view" aria-labelledby="filter-heading">
+    <h2 id="filter-heading">Filter projects</h2>
+    <form id="filter-form">
+        <div class="filter-groups">
+            <fieldset>
+                <legend>Tech stack</legend>
+                {% for stack in filters.stack %}
+                <label><input type="checkbox" name="stack" value="{{ stack }}" /> {{ stack }}</label>
+                {% endfor %}
+            </fieldset>
+            <fieldset>
+                <legend>Topics</legend>
+                {% for topic in filters.topic %}
+                <label><input type="checkbox" name="topic" value="{{ topic }}" /> {{ topic }}</label>
+                {% endfor %}
+            </fieldset>
+        </div>
+
+        <button type="submit">Search</button>
+        <p id="formStatus" role="status"></p>
+    </form>
+</section>
+
+<section id="results-view" aria-labelledby="results-heading" hidden>
+    <h2 id="results-heading">Matching projects</h2>
+    <p id="resultStatus" role="status"></p>
+    <button type="button" id="change-filters">Change filters</button>
+
+    <grid-layout>
+        {% for project in projects %}
+        <article data-stack="{{ project.stack | join('|') }}" data-topic="{{ project.topics | join('|') }}">
+            <h3><a href="/projects/{{ project.slug }}/">{{ project.title }}</a></h3>
+            <p>{{ project.dates }}</p>
+            <p>{{ project.summary }}</p>
+            <ul aria-label="Tech stack">
+                {% for tech in project.stack %}<li>{{ tech }}</li>{% endfor %}
+            </ul>
+            <ul aria-label="Topics">
+                {% for topic in project.topics %}<li>{{ topic }}</li>{% endfor %}
+            </ul>
+        </article>
+        {% endfor %}
+    </grid-layout>
+</section>

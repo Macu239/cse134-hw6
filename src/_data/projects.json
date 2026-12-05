@@ -2,6 +2,7 @@
   {
     "slug": "travel-splitter",
     "title": "Travel Splitter",
+    "topics": ["Tool","Expense Tracking", "Web App"],
     "summary": "A full-stack expense-splitting app for group trips that minimizes who-owes-whom payments.",
     "dates": "Mar 2026 to present",
     "highlights": [
@@ -16,6 +17,7 @@
   {
     "slug": "ai-resume-tailor",
     "title": "AI Resume Tailor",
+    "topics": ["AI", "Resume", "Web App"],
     "summary": "A full-stack Next.js app that tailors resumes and cover letters to a job description using an LLM.",
     "dates": "Jun 2026 to present",
     "highlights": [
@@ -30,6 +32,7 @@
    {
     "slug": "codekata",
     "title": "Codekata: Code Typing Game",
+    "topics": ["Game", "Typing", "Full Stack", "Web App", "Class Project", "Big Team"],
     "summary": "A team-built code typing game where I owned the countdown-timer feature from game logic to end screens.",
     "dates": "Mar 2026 to Jun 2026",
     "highlights": [
@@ -37,13 +40,14 @@
       "Collaborated in an 8+ person team using Conventional Commits and PR review.",
       "Wrote Playwright end-to-end tests for the settings panel and countdown controls."
     ],
-    "stack": ["JavaScript", "HTML/CSS", "Jasmine", "Playwright"],
+    "stack": ["JavaScript", "HTML", "CSS", "Jasmine", "Playwright"],
     "repo": "https://github.com/cse110-sp26-group23/cse110-sp26-group23",
     "featured": true
   },
   {
     "slug": "resonance",
     "title": "Resonance: Full Stack Social Platform",
+    "topics": ["Social", "Full Stack", "Web App"],
     "summary": "A MERN stack social platform for music discovery and microblog-style interaction.",
     "dates": "In progress",
     "highlights": [
@@ -58,6 +62,7 @@
   {
     "slug": "study-abroad-guide",
     "title": "Study Abroad Guide",
+    "topics": ["Resource", "Education", "Web App"],
     "summary": "An unofficial resource site for students who want to study abroad in Taiwan.",
     "dates": "Informational resource",
     "highlights": [
@@ -71,6 +76,7 @@
   {
     "slug": "2048-game",
     "title": "2048 Game",
+    "topics": ["Game", "Terminal App"],
     "summary": "A terminal version of the 2048 puzzle game in C++ with a single-pass merge algorithm.",
     "dates": "Jun 2024 to Dec 2024",
     "highlights": [
